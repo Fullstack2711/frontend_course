@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Advanced Frontend Guide</title>
+    <meta
+      name="description"
+      content="JavaScript, TypeScript va React bo'yicha advanced frontend o'quv platformasi."
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script defer src="assets/content-data.js"></script>
+    <script defer src="assets/app.js"></script>
+  </head>
+  <body>
+    <section class="level-gate" id="levelGate" aria-labelledby="levelGateTitle" aria-modal="true" role="dialog">
+      <div class="gate-panel">
+        <div class="gate-copy">
+          <p class="eyebrow">Boshlashdan oldin</p>
+          <h1 id="levelGateTitle">Darajangizni tanlang</h1>
+          <p>
+            Sayt tanlangan darajaga mos darslar, interview savollari va o'qish yo'lini ko'rsatadi.
+          </p>
+        </div>
+        <div class="level-options" id="levelOptions" aria-label="Daraja tanlash">
+          <button class="level-card" type="button" data-level-choice="intern">
+            <span class="level-kicker">01</span>
+            <strong>Intern</strong>
+            <span>Foundation, syntax, component basics va birinchi interview tayyorgarligi.</span>
+          </button>
+          <button class="level-card" type="button" data-level-choice="middle">
+            <span class="level-kicker">02</span>
+            <strong>Middle</strong>
+            <span>Real project patterns, async, hooks, generics va debugging savollari.</span>
+          </button>
+          <button class="level-card" type="button" data-level-choice="advanced">
+            <span class="level-kicker">03</span>
+            <strong>Advanced</strong>
+            <span>Internals, performance, architecture, senior interview va deep dive mavzular.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Asosiy menyu">
+        <a class="brand" href="#/" aria-label="Advanced Frontend Guide">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span>
+          </span>
+          <span class="brand-text">
+            <strong>Frontend Guide</strong>
+            <small>Advanced learning</small>
+          </span>
+        </a>
+
+        <nav class="course-tabs" aria-label="Kurslar">
+          <button class="tab is-active" type="button" data-course="all">
+            <span class="tab-icon" aria-hidden="true">ALL</span>
+            <span>Barchasi</span>
+          </button>
+          <button class="tab" type="button" data-course="js">
+            <span class="tab-icon js" aria-hidden="true">JS</span>
+            <span>JavaScript</span>
+          </button>
+          <button class="tab" type="button" data-course="ts">
+            <span class="tab-icon ts" aria-hidden="true">TS</span>
+            <span>TypeScript</span>
+          </button>
+          <button class="tab" type="button" data-course="react">
+            <span class="tab-icon react" aria-hidden="true">R</span>
+            <span>React</span>
+          </button>
+          <button class="tab" type="button" data-course="nextjs">
+            <span class="tab-icon nextjs" aria-hidden="true">N</span>
+            <span>Next.js</span>
+          </button>
+          <button class="tab" type="button" data-course="vue">
+            <span class="tab-icon vue" aria-hidden="true">V</span>
+            <span>Vue.js</span>
+          </button>
+          <button class="tab" type="button" data-course="react-native">
+            <span class="tab-icon native" aria-hidden="true">RN</span>
+            <span>React Native</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-block">
+          <p class="eyebrow">Progress</p>
+          <div class="progress-shell" aria-label="O'qilgan darslar">
+            <span id="progressBar"></span>
+          </div>
+          <div class="progress-copy">
+            <strong id="progressCount">0%</strong>
+            <span id="progressDetail">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="sidebar-block level-switcher">
+          <div class="level-switcher-head">
+            <p class="eyebrow">Daraja</p>
+            <button id="openLevelGate" class="tiny-button" type="button">Tanlash</button>
+          </div>
+          <div class="level-pill-row" id="levelPills" aria-label="Darajani almashtirish">
+            <button type="button" data-level-inline="intern">Intern</button>
+            <button type="button" data-level-inline="middle">Middle</button>
+            <button type="button" data-level-inline="advanced">Advanced</button>
+          </div>
+        </div>
+
+        <div class="sidebar-actions" aria-label="Saqlangan bo'limlar">
+          <button id="bookmarkFilter" class="ghost-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 4.8A2.8 2.8 0 0 1 8.8 2h6.4A2.8 2.8 0 0 1 18 4.8V22l-6-3.8L6 22V4.8Z" />
+            </svg>
+            <span>Bookmark</span>
+          </button>
+          <button id="readFilter" class="ghost-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span>O'qilgan</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m21 21-4.3-4.3m2.1-5.2a7.3 7.3 0 1 1-14.6 0 7.3 7.3 0 0 1 14.6 0Z" />
+            </svg>
+            <input id="searchInput" type="search" placeholder="Mavzu, bo'lim yoki savol qidirish" autocomplete="off" />
+          </div>
+
+          <div class="type-filter" role="group" aria-label="Material turi">
+            <button class="chip is-active" type="button" data-type="all">Hammasi</button>
+            <button class="chip" type="button" data-type="lesson">Darslik</button>
+            <button class="chip" type="button" data-type="interview">Interview</button>
+            <button class="chip" type="button" data-type="plan">Reja</button>
+          </div>
+
+          <button id="themeToggle" class="icon-button" type="button" aria-label="Rejimni almashtirish" title="Rejim">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" />
+            </svg>
+          </button>
+        </header>
+
+        <section class="overview" aria-labelledby="overviewTitle">
+          <div class="overview-copy">
+            <p class="eyebrow">Advanced Frontend Guide</p>
+            <h1 id="overviewTitle">Frontend, full-stack UI va mobile bilimlar bazasi</h1>
+            <p class="level-note" id="levelNote"></p>
+            <div class="stat-row" id="statRow"></div>
+          </div>
+          <div class="continue-panel" id="continuePanel"></div>
+        </section>
+
+        <section class="workspace" aria-label="O'quv maydoni">
+          <aside class="catalog-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Katalog</p>
+                <h2 id="catalogTitle">Barcha materiallar</h2>
+              </div>
+              <span id="resultCount" class="result-count">0</span>
+            </div>
+            <div id="docList" class="doc-list" role="list"></div>
+          </aside>
+
+          <article class="reader" id="reader" aria-live="polite"></article>
+        </section>
+      </main>
+    </div>
+
+    <section class="editor-modal is-hidden" id="liveEditor" aria-labelledby="liveEditorTitle" aria-modal="true" role="dialog">
+      <div class="editor-backdrop" data-editor-close></div>
+      <div class="editor-panel">
+        <header class="editor-head">
+          <div>
+            <p class="eyebrow">Live sandbox</p>
+            <h2 id="liveEditorTitle">Live Editor</h2>
+            <p id="editorMeta">HTML, CSS va JavaScript kodini yozing.</p>
+          </div>
+          <button class="icon-button" type="button" data-editor-close aria-label="Editorni yopish" title="Yopish">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </header>
+        <div class="editor-toolbar">
+          <button class="primary-button" type="button" id="editorRun">Run</button>
+          <button class="chip" type="button" id="editorReset">Reset</button>
+          <span class="editor-shortcut">Ctrl/⌘ + Enter</span>
+        </div>
+        <div class="editor-grid">
+          <label class="editor-code-pane">
+            <span>Code</span>
+            <textarea id="editorCode" spellcheck="false"></textarea>
+          </label>
+          <div class="editor-preview-pane">
+            <div class="editor-preview-head">
+              <span>Preview</span>
+              <span id="editorStatus">Ready</span>
+            </div>
+            <iframe id="editorFrame" title="Live editor preview" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+            <pre id="editorConsole" class="editor-console" aria-live="polite"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
